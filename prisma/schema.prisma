@@ -20,3 +20,13 @@ model User {
   name      String?
   createdAt DateTime @default(now())
 }
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String
+  userId    Int
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id])
+}
